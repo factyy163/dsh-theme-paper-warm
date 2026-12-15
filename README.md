@@ -21,7 +21,7 @@ Eye-care warm paper theme for the DeepSeek Harness (DSH) Web GUI: canvas `#F2F0E
 - 覆盖 `--dsw-font-family` 为 `"Segoe UI", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif`。DSH 默认栈本身就含 Segoe UI，但排在 `-apple-system` / `BlinkMacSystemFont` 之后，本主题把它提到首位；CJK 字体保留，中文不会掉到兜底字形。
 - 在「设置 → 通用」增加一行 `暖纸 / 原生` 的开关。
 - 选择存在浏览器 `localStorage`（键 `dsh.theme.paper-warm`），下次打开页面自动恢复，并顶住宿主设置的下发与重连重读（见下节）；只有本行的「原生」会结束这个选择。
-- 附带侧栏恢复层：侧栏折叠后左上角始终有一个重新展开的按钮（Windows 下折叠会留下零宽轨道、原生重开控件全部藏在其中），并把第三方侧栏（`--dcu-*`）的冷色调色板映射到同一套暖色。
+- 附带第三方侧栏调色板映射：把 `@michengai/dsh-codex-ui` 侧栏（`--dcu-*`）与其设置页（`--sp-*`）的冷色调色板映射到同一套暖色。0.2.0 起不再自带侧栏重开按钮——新版 DSH 已在每种折叠状态提供原生重开控件（Windows 顶栏固定开关、macOS 红绿灯旁控件、Web 标题栏按钮）。
 
 ## 三个必须知道的机制约束
 
@@ -52,7 +52,7 @@ Eye-care warm paper theme for the DeepSeek Harness (DSH) Web GUI: canvas `#F2F0E
 | 文件 | 作用 |
 |---|---|
 | `lib/index.mjs` | 宿主半边，空实现；存在的意义是让 loader 有一条声明了 `dsh.client` 的条目，客户端模块系统据此把浏览器 bundle 提供给页面 |
-| `lib/client.js` | 浏览器半边（预构建 bundle）：注册主题、覆盖层、设置行、侧栏恢复层 |
+| `lib/client.js` | 浏览器半边（预构建 bundle）：注册主题、覆盖层、设置行、第三方侧栏调色板映射 |
 | `cordis.patch.yml` | bundle 补丁：插入 loader 条目 `theme-paper-warm` |
 | `locale/*.json` | 插件管理器显示的标题与描述（en / zh） |
 | `test/boot-race.test.mjs` | 回归测试：锁住「宿主设置下发 vs 已存选择」的启动竞态 |
@@ -67,6 +67,7 @@ node test/boot-race.test.mjs
 
 ## 更新日志 / Changelog
 
+- **0.2.0**（2026-12-15）：适配 DSH 0.3.0-rc.2。`engines.dsh` 改为 `>=0.2.3-alpha.2 <0.4.0-0`；按升级指南 `v0.2.3-alpha.2/theme-standard-prop` 移除私有 `useTheme` 注入，设置行改读框架标准 `useTheme(selector)` prop；移除侧栏重开按钮与折叠态 CSS（上游已修复 Windows 折叠后无重开控件的问题，`data-dsh-sidebar-collapsed` / `data-dsh-toggle-cluster` 标记已不存在），保留第三方侧栏调色板映射；客户端依赖列表去掉不再使用的 `dsh-client-ui-layout`。启动竞态回归测试全部通过。
 - **0.1.1**（2026-11-16）：备注与描述改为「护眼暖纸主题 / eye-care warm paper」便于插件市场搜索索引；声明 `engines.dsh`（`>=0.2.1-rc.2 <0.2.2-0 || >=0.2.2-rc.1 <0.3.0-0`，适配 0.2.2-rc 系列新版本 Harness）；按升级指南 `v0.2.2-rc.1/window-drag-regions` 为侧栏重开按钮声明 `data-window-drag-exclude`，保证 macOS Desktop 上浮层按钮可交互。
 - **0.1.0**（2026-11-13）：首次发布（npm + GitHub + awesome-dsh-plugin 收录）。
 
